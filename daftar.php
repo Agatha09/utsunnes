@@ -80,13 +80,47 @@
             <h1>Data Registrasi User</h1>
             
             <?php if (isset($_POST['submit'])): ?>
-                <div class="success-message">
-                    Registrasi Berhasil!
-                </div>
-                
-                <div class="back-button">
-                    <a href="index.html">Kembali ke Form Registrasi</a>
-                </div>
+            <?php
+            // Ambil & sanitasi input
+            $nama_depan     = isset($_POST['nama_depan'])    ? trim($_POST['nama_depan'])    : '';
+            $nama_belakang  = isset($_POST['nama_belakang']) ? trim($_POST['nama_belakang']) : '';
+            $asal_kota      = isset($_POST['asal_kota'])     ? trim($_POST['asal_kota'])     : '';
+            $umur_raw       = $_POST['umur'] ?? '';
+
+            if ($umur_raw === '' || !is_numeric($umur_raw)) {
+                echo '<div class="success-message" style="background:#f8d7da;color:#721c24;border:1px solid #f5c6cb;">Error: Umur harus berupa angka.</div>';
+                echo '<div class="back-button"><a href="index.html">Kembali ke Form Registrasi</a></div>';
+            } else {
+                $umur = (int)$umur_raw;
+                if ($umur < 10) {
+                echo '<div class="success-message" style="background:#f8d7da;color:#721c24;border:1px solid #f5c6cb;">Error: Jumlah umur minimal 10. Anda memasukkan: '.htmlspecialchars((string)$umur).'.</div>';
+                echo '<div class="back-button"><a href="index.html">Kembali ke Form Registrasi</a></div>';
+                } else {
+                echo '<div class="success-message">Registrasi Berhasil!</div>';
+
+                echo '<table>';
+                echo '<tr><th>No</th><th>Nama Lengkap</th><th>Asal Kota</th><th>Umur</th></tr>';
+
+                $nama_lengkap = trim($nama_depan.' '.$nama_belakang);
+
+                for ($i = 1; $i <= $umur; $i++) {
+                    if ($i == 7 || $i == 13) continue;
+                    if ($i % 2 == 0) continue;
+
+                    echo '<tr>';
+                    echo '<td>'.$i.'</td>';
+                    echo '<td>'.htmlspecialchars($nama_lengkap).'</td>';
+                    echo '<td>'.htmlspecialchars($asal_kota).'</td>';
+                    echo '<td>'.htmlspecialchars((string)$umur).'</td>';
+                    echo '</tr>';
+                }
+
+                echo '</table>';
+
+                echo '<div class="back-button"><a href="index.html">Kembali ke Form Registrasi</a></div>';
+                }
+            }
+            ?>
             <?php else: ?>
                 <div style="text-align: center; color: #dc3545; padding: 20px;">
                     <h3>Error: Data tidak ditemukan</h3>
